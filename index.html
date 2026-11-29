@@ -326,6 +326,26 @@ if(!AIST.find(function(x){return x.id==="ai_love";}))AIST.push({id:"ai_love",t:"
 var XL={"Well, done.":"https://x.com/mtyt_studio"};
 (function(){if(AI.some(function(a){return a[1]==="全Alpha體育學院唯一的Omega";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["The Only Omega at an All-Alpha Sports Academy", "全Alpha體育學院唯一的Omega", "StoReel／nushort", "Jasper Croft × Callum Sterling", "32 集；已完結；標籤：校園、雙胞胎；尺度：清水。", "", "為了替摔斷腿的雙胞胎哥哥保住皇家杯首發席位，學建築的賈斯珀貼上抑制貼，頂著哥哥的名字走進全是Alpha的賽艇集訓營。偏偏他的室友是哥哥的死對頭、隊長卡勒姆。一次水上覆測讓卡勒姆看穿了替身，也讓兩個人有了同一個不能說的秘密。", ""];if(b<0)b=AI.length;AI.splice(b,0,r);})();
 (function(){if(AIST.some(function(x){return x.id==="ai_alphaacad";}))return;AIST.push({id:"ai_alphaacad",t:"全Alpha體育學院唯一的Omega",e:"The Only Omega at an All-Alpha Sports Academy",k:"全Alpha體育學院唯一的Omega",imgs:["img/5418599d1634.jpg", "img/41cb3e160f7e.jpg", "img/747ac6575791.jpg", "img/e0c26f1402b9.jpg", "img/1203d5f3f874.jpg", "img/868507648d24.jpg", "img/64b908fb7614.jpg", "img/e14cbcaec344.jpg", "img/2c3c398102c0.jpg"],car:true,wall:[0],ex:true});})();
+(function(){
+var WP=[
+["My Muse（Holywater）","烏克蘭 Holywater 旗下的 AI 生成影集 App（開發商 Zereli Limited）；Fox 以製作內容換取 Holywater 股權。",[["App Store","https://apps.apple.com/app/id6738098034"],["Google Play 搜尋","https://play.google.com/store/search?q=My%20Muse%20Zereli&c=apps"]]],
+["StoReel","AI 原生短劇平台，另有創作工具 Canvas；2026 年 3 月公布 3,400 萬美元資金。母公司為北京團隊，主打北美市場，並非純歐美背景。",[["App Store","https://apps.apple.com/app/id6502895473"]]],
+["Anamana","新加坡 AI 原生微連續劇平台，2025 年成立；自有 App，並發佈到 YouTube、TikTok。App 商店連結：尚未有證據核實。",[["官網","https://anamana.com"]]],
+["Morphic（製作方）","美國矽谷 AI 公司，首部原創動畫為 DQN；官方說明可供微短劇製作使用。屬製作工具／工作室，不是觀看平台。",[["官網","https://morphic.com"]]],
+["RenderMind（製作方）","Animatic Media 的企業 AI 影片平台，官網列有微短劇系列用途。屬製作方，不是觀看平台。",[["官網","https://www.animaticmedia.com/rendermind"]]]
+];
+var NOTE="未能核實的不收錄：Anima Studios、AXIS AI Studios／Lume Studio、Omeleto——尚未有證據核實。GammaTime、CandyJar（原 GalateaTV）、My Drama、DUST 查得到，但都不是 AI 原生，故不列入。";
+function html(){
+var h='<div id="sec_west"></div><h2>推薦純歐美 AI 劇平台</h2><p class="hint">連結皆為搜尋到的官方商店或官網頁面。</p><div class="grid">';
+WP.forEach(function(p){h+='<div class="c"><h3>'+p[0]+'</h3><div class="plot">'+p[1]+'</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">'+p[2].map(function(l){return '<a class="btn" href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+l[0]+' ↗</a>'}).join('')+'</div></div>'});
+return h+'</div><p class="hint" style="margin-top:10px">'+NOTE+'</p>'}
+var content=document.getElementById('content'),tabs=document.getElementById('tabs');
+function ins(){if(document.getElementById('sec_west'))return;var m=document.getElementById('sec_maturity');if(m)m.insertAdjacentHTML('beforebegin',html())}
+new MutationObserver(ins).observe(content,{childList:true});ins();
+var b=document.createElement('button');b.className='chip';b.textContent='歐美 AI 平台';
+b.onclick=function(){[].forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b)});var e=document.getElementById('sec_west');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})};
+var mt=[].filter.call(tabs.children,function(x){return x.textContent==='AI 製作成熟度觀察'})[0];tabs.insertBefore(b,mt||null);
+})();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
 const KOR=a=>a[1]!=='頂峰之吻'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
