@@ -328,17 +328,17 @@ var XL={"Well, done.":"https://x.com/mtyt_studio"};
 (function(){if(AIST.some(function(x){return x.id==="ai_alphaacad";}))return;AIST.push({id:"ai_alphaacad",t:"全Alpha體育學院唯一的Omega",e:"The Only Omega at an All-Alpha Sports Academy",k:"全Alpha體育學院唯一的Omega",imgs:["img/5418599d1634.jpg", "img/41cb3e160f7e.jpg", "img/747ac6575791.jpg", "img/e0c26f1402b9.jpg", "img/1203d5f3f874.jpg", "img/868507648d24.jpg", "img/64b908fb7614.jpg", "img/e14cbcaec344.jpg", "img/2c3c398102c0.jpg"],car:true,wall:[0],ex:true});})();
 (function(){
 var WP=[
-["My Muse（Holywater）","烏克蘭 Holywater 旗下的 AI 生成影集 App（開發商 Zereli Limited）；Fox 以製作內容換取 Holywater 股權。",[["App Store","https://apps.apple.com/app/id6738098034"],["Google Play 搜尋","https://play.google.com/store/search?q=My%20Muse%20Zereli&c=apps"]]],
+["My Muse（Holywater）","烏克蘭 Holywater 旗下的 AI 生成影集 App（開發商 Zereli Limited）；Fox 以製作內容換取 Holywater 股權。",[["App Store","https://apps.apple.com/app/id6738098034"]]],
 ["StoReel","AI 原生短劇平台，另有創作工具 Canvas；2026 年 3 月公布 3,400 萬美元資金。母公司為北京團隊，主打北美市場，並非純歐美背景。",[["App Store","https://apps.apple.com/app/id6502895473"]]],
-["Anamana","新加坡 AI 原生微連續劇平台，2025 年成立；自有 App，並發佈到 YouTube、TikTok。App 商店連結：尚未有證據核實。",[["官網","https://anamana.com"]]],
+["Anamana","新加坡 AI 原生微連續劇平台，2025 年成立；自有 App，並發佈到 YouTube、TikTok。",[["官網","https://anamana.com"]]],
 ["Morphic（製作方）","美國矽谷 AI 公司，首部原創動畫為 DQN；官方說明可供微短劇製作使用。屬製作工具／工作室，不是觀看平台。",[["官網","https://morphic.com"]]],
 ["RenderMind（製作方）","Animatic Media 的企業 AI 影片平台，官網列有微短劇系列用途。屬製作方，不是觀看平台。",[["官網","https://www.animaticmedia.com/rendermind"]]]
 ];
-var NOTE="未能核實的不收錄：Anima Studios、AXIS AI Studios／Lume Studio、Omeleto——尚未有證據核實。GammaTime、CandyJar（原 GalateaTV）、My Drama、DUST 查得到，但都不是 AI 原生，故不列入。";
+var NOTE="";
 function html(){
 var h='<div id="sec_west"></div><h2>推薦純歐美 AI 劇平台</h2><p class="hint">連結皆為搜尋到的官方商店或官網頁面。</p>';
 WP.forEach(function(p,ix){if(ix===0||ix===3){h+=(ix?'</div>':'')+'<h3 style="margin:14px 0 8px">'+(ix?'製作方':'App 平台')+'</h3><div class="grid">'}h+='<div class="c"><h3>'+p[0]+'</h3><div class="plot">'+p[1]+'</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">'+p[2].map(function(l){return '<a class="btn" href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+l[0]+' ↗</a>'}).join('')+'</div></div>'});
-return h+'</div><p class="hint" style="margin-top:10px">'+NOTE+'</p>'}
+return h+'</div>'}
 var content=document.getElementById('content'),tabs=document.getElementById('tabs');
 function ins(){if(document.getElementById('sec_west'))return;var m=document.getElementById('sec_research');if(m){m.insertAdjacentHTML('beforebegin',html());var sh=true;try{sh=(cat==='all'||cat==='west')}catch(e){}var n=document.getElementById('sec_west');while(n&&n!==m){n.style.display=sh?'':'none';n=n.nextElementSibling}}}
 new MutationObserver(ins).observe(content,{childList:true});ins();
