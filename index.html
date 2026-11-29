@@ -344,6 +344,20 @@ function ins(){if(document.getElementById('sec_west'))return;var m=document.getE
 new MutationObserver(ins).observe(content,{childList:true});ins();
 tabs.addEventListener('click',function(ev){var bt=ev.target.closest?ev.target.closest('.chip'):null;if(!bt)return;var i=[].indexOf.call(tabs.children,bt),k;try{k=CATS[i][0]}catch(e){return}var go=function(){if(k==='all'){window.scrollTo(0,0);return}var el=document.getElementById('sec_'+k);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y))};setTimeout(go,60);setTimeout(go,350)},true);
 })();
+(function(){
+var NK=["Runway Baby","夜音：夜之聲","全Alpha體育學院唯一的Omega","我的木偶師戀人 番外篇","男上加男 / 心對心"];
+var content=document.getElementById('content');
+function ins(){
+if(document.getElementById('sec_new'))return;var m=document.getElementById('sec_ai');if(!m)return;
+var rows=[];NK.forEach(function(k){var r=AI.filter(function(a){return(a[1]||a[0])===k})[0];if(r)rows.push(r)});
+if(!rows.length)return;
+m.insertAdjacentHTML('beforebegin','<div id="sec_new"></div><h2>最新推薦</h2><p class="hint">最近新增與更新的作品。</p><div class="grid">'+rows.map(aiCard).join('')+'</div>');
+var sh=false;try{sh=(cat==='new')}catch(e){}
+var n=document.getElementById('sec_new');while(n&&n!==m){n.style.display=sh?'':'none';n=n.nextElementSibling}
+try{carInit()}catch(e){}
+}
+new MutationObserver(ins).observe(content,{childList:true});
+})();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
 const KOR=a=>a[1]!=='頂峰之吻'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
@@ -372,7 +386,7 @@ renderWall();
 {const ts=[...document.querySelectorAll('#wall .still')];if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.4});ts.forEach(x=>io.observe(x))}else ts.forEach(x=>x.classList.add('seen'))}
 
 // ===== 清單 =====
-const CATS=[["all","全部"],["ai","AI 真人短劇"],["series","真人影集"],["movie","電影"],["chars","推薦角色（建模）"],["maturity","AI 製作成熟度觀察"],["west","歐美 AI 平台"],["research","研究設計"],["report","研究報告"]];
+const CATS=[["all","全部"],["new","最新推薦"],["ai","AI 真人短劇"],["series","真人影集"],["movie","電影"],["chars","推薦角色（建模）"],["maturity","AI 製作成熟度觀察"],["west","歐美 AI 平台"],["research","研究設計"],["report","研究報告"]];
 let cat="all";
 const tabs=document.getElementById('tabs'),content=document.getElementById('content'),q=document.getElementById('q');
 CATS.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(k===cat?' on':'');b.textContent=n;b.onclick=()=>{[...tabs.children].forEach(x=>x.classList.toggle('on',x===b));if(k==='all'){window.scrollTo({top:0,behavior:'smooth'});return}const el=document.getElementById('sec_'+k);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};tabs.appendChild(b)});
@@ -658,7 +672,7 @@ render();
 
 
 (function(){if(document.getElementById('uxTick'))return;
-var TICKER=Date.now()>=Date.UTC(2026,10,27,16)?"我愛我那小小多山的國家🇹🇼，投票所見🗳️　夜音更新啦！":"王儲狂想曲S2、王子的黑手黨騎士S2番外篇10集今日更新！快去看😍";
+var TICKER="強烈推薦大家去Melo課金看Runway Baby 🚗🚗🚗";
 var st=document.createElement('style');
 st.textContent='#uxTick{position:relative;width:100%;height:34px;display:flex;align-items:center;background:rgba(24,21,32,.96);border-bottom:1px solid var(--line);color:var(--ac);font-size:13px;overflow:hidden}#uxTick .tk{flex:1;overflow:hidden;white-space:nowrap;position:relative;height:100%}#uxTick .tt{position:absolute;top:0;line-height:34px;padding-left:100%;animation:tkm 28s linear infinite}#uxTick:active .tt{animation-play-state:paused}#uxTick .x{width:34px;height:34px;border:0;background:none;color:#9a93ab;font-size:16px;cursor:pointer;flex:none}@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-100%)}}';
 document.head.appendChild(st);
