@@ -342,6 +342,7 @@ return h+'</div><p class="hint" style="margin-top:10px">'+NOTE+'</p>'}
 var content=document.getElementById('content'),tabs=document.getElementById('tabs');
 function ins(){if(document.getElementById('sec_west'))return;var m=document.getElementById('sec_research');if(m){m.insertAdjacentHTML('beforebegin',html());var sh=true;try{sh=(cat==='all'||cat==='west')}catch(e){}var n=document.getElementById('sec_west');while(n&&n!==m){n.style.display=sh?'':'none';n=n.nextElementSibling}}}
 new MutationObserver(ins).observe(content,{childList:true});ins();
+tabs.addEventListener('click',function(ev){var bt=ev.target.closest?ev.target.closest('.chip'):null;if(!bt)return;var i=[].indexOf.call(tabs.children,bt),k;try{k=CATS[i][0]}catch(e){return}var go=function(){if(k==='all'){window.scrollTo(0,0);return}var el=document.getElementById('sec_'+k);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y))};setTimeout(go,60);setTimeout(go,350)},true);
 })();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
