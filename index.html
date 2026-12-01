@@ -358,9 +358,11 @@ try{carInit()}catch(e){}
 }
 new MutationObserver(ins).observe(content,{childList:true});
 })();
+(function(){if(AI.some(function(a){return a[1]==="1832：被賣給我的初戀";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["1832 Sold to My First Love", "1832：被賣給我的初戀", "Melo", "Kane × Julian", "46 集；已完結；標籤：主僕；尺度：清水。", "", "1832 年的英國，格雷厄姆子爵家道中落，為替重病的妹妹籌措藥費，朱利安只得找上昔日曾在自家當馬伕、如今已是紡織大亨的凱恩．黑爾。兩人青春年少時傾心相戀，卻被門第與身份拆散，五年後再度相逢。黑爾以債務相要挾，提出以三年契約換取朱利安一家的救命錢，昔日的主僕與戀人身份顛倒，愛恨交纏。", ""];if(b<0)b=AI.length;AI.splice(b,0,r);})();
+(function(){if(AIST.some(function(x){return x.id==="ai_1832";}))return;AIST.push({id:"ai_1832",t:"1832：被賣給我的初戀",e:"1832 Sold to My First Love",k:"1832：被賣給我的初戀",imgs:["img/799b65746703.jpg","img/d829ae5d6d59.jpg","img/3e2ea47627d1.jpg","img/fdbaaf3a42f3.jpg","img/bbc855bc445a.jpg","img/efe74e0c9a71.jpg","img/985b708d3238.jpg","img/fc959aab8a0f.jpg","img/e69b1e480e2e.jpg","img/11c657405406.jpg","img/9126d978d16d.jpg"],car:true,wall:[0],ex:true});})();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
-const KOR=a=>a[1]!=='頂峰之吻'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
+const KOR=a=>a[1]!=='頂峰之吻'&&a[1]!=='1832：被賣給我的初戀'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
 const stOf=a=>{const [e,z]=a;return AIST.find(x=>x.ex?(z===x.k):((z&&z.includes(x.k))||(e&&e.includes(x.k))))};
 const wallOrder=()=>{const rows=[...AI.filter(a=>a[7]!=='rec'&&!KOR(a)),...AI.filter(a=>a[7]==='rec'&&!KOR(a)),...AI.filter(KOR)];const seen=new Set(),out=[];rows.forEach(a=>{const t=stOf(a);if(t&&!seen.has(t)){seen.add(t);out.push(t)}});AIST.forEach(t=>{if(!seen.has(t))out.push(t)});return out};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){alert&&0}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -494,6 +496,19 @@ function charCard(x){
  const th=st?`<div class="th">${st.imgs.slice(0,1).map(u=>`<img loading="lazy" decoding="async" src="${u}" alt="">`).join('')}</div>`:'';
  const mods=x.models?`<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">${x.models.map(m=>`<div style="width:${m.w||420}px;max-width:100%"><img loading="lazy" decoding="async" src="${CHARIMG[m.img]}" alt="${m.name} 角色建模" style="width:100%;border-radius:10px;border:1px solid var(--line)${m.w?';aspect-ratio:3/4;object-fit:cover':''}"><div class="meta"><b>${m.name}</b>${m.info?'｜'+m.info:''}</div></div>`).join('')}</div>`:'';
  return `<div class="c"${x.models?' style="grid-column:1/-1"':''}>${th}<h3>${x.n<90?'#'+x.n+' ':''}${esc(nm(x.c).join(' × '))}</h3><div class="zh">${esc(x.w)}</div><span class="tag rec">${esc(x.r)}</span>${st?`<div><a class="btn" href="#" onclick="goTo('card_${st.id}');return false">看作品卡片 →</a></div>`:''}${mods}</div>`}
+(function(){
+var st=document.createElement('style');st.textContent='.mdl{flex:0 0 min(calc(50% - 5px),230px)}.mcw{position:relative;aspect-ratio:3/4;border-radius:10px;border:1px solid var(--line);overflow:hidden}.mc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%;height:100%}.mc::-webkit-scrollbar{display:none}.mc img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:center 20%;scroll-snap-align:center}.mcn{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:1px 7px;border-radius:10px;pointer-events:none}';document.head.appendChild(st);
+var m1={j1:"img/d829ae5d6d59.jpg",j2:"img/3e2ea47627d1.jpg",j3:"img/fdbaaf3a42f3.jpg",j4:"img/bbc855bc445a.jpg",k1:"img/efe74e0c9a71.jpg",k2:"img/985b708d3238.jpg",k3:"img/fc959aab8a0f.jpg",k4:"img/e69b1e480e2e.jpg",k5:"img/11c657405406.jpg"};
+for(var k in m1)CHARIMG['x1832_'+k]=m1[k];
+if(!CHARS.some(function(c){return c.k==="ai_1832"}))CHARS.push({n:14,c:"Julian（受）× Kane Hale（攻）",w:"1832 Sold to My First Love / 1832：被賣給我的初戀",k:"ai_1832",r:"Julian：受｜Kane：攻",models:[{imgs:["x1832_j1","x1832_j2","x1832_j3","x1832_j4"],name:"Julian（受）",info:""},{imgs:["x1832_k1","x1832_k2","x1832_k3","x1832_k4","x1832_k5"],name:"Kane Hale（攻）",info:""}]});
+charCard=function(x){
+ var st=x.k&&AIST.find(function(a){return a.id===x.k});
+ var th=st?'<div class="th">'+st.imgs.slice(0,1).map(function(u){return '<img loading="lazy" decoding="async" src="'+u+'" alt="">'}).join('')+'</div>':'';
+ var mods=x.models?'<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">'+x.models.map(function(m){var ks=m.imgs||[m.img];
+  return '<div class="mdl"><div class="mcw"><div class="mc">'+ks.map(function(k){return '<img loading="lazy" decoding="async" src="'+CHARIMG[k]+'" alt="'+m.name+' 角色建模">'}).join('')+'</div>'+(ks.length>1?'<span class="mcn">1/'+ks.length+'</span>':'')+'</div><div class="meta"><b>'+m.name+'</b>'+(m.info?'｜'+m.info:'')+'</div></div>'}).join('')+'</div>':'';
+ return '<div class="c"'+(x.models?' style="grid-column:1/-1"':'')+'>'+th+'<h3>'+(x.n<90?'#'+x.n+' ':'')+esc(nm(x.c).join(' × '))+'</h3><div class="zh">'+esc(x.w)+'</div><span class="tag rec">'+esc(x.r)+'</span>'+(st?'<div><a class="btn" href="#" onclick="goTo(\'card_'+st.id+'\');return false">看作品卡片 →</a></div>':'')+mods+'</div>'};
+document.addEventListener('scroll',function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains('mc'))return;var n=t.parentNode.querySelector('.mcn');if(n){var c=t.children.length,i=Math.round(t.scrollLeft/t.clientWidth)+1;n.textContent=Math.min(i,c)+'/'+c}},true);
+})();
 function carInit(){document.querySelectorAll('.car').forEach(c=>{if(c._i)return;c._i=1;const _l=()=>{c.querySelectorAll('img[data-s]').forEach(i=>{i.src=i.dataset.s;i.removeAttribute('data-s')})};['pointerdown','touchstart','mouseenter','focusin'].forEach(ev=>c.addEventListener(ev,_l,{once:true,passive:true}));c.querySelector('.tr').addEventListener('scroll',_l,{once:true,passive:true});const t=c.querySelector('.tr'),n=c.querySelector('.cn'),k=t.children.length;const idx=()=>Math.round(t.scrollLeft/t.clientWidth);t.addEventListener('scroll',()=>{n.textContent=(idx()+1)+'/'+k});setInterval(()=>{if(!document.body.contains(c)||c.matches(':hover'))return;t.scrollTo({left:((idx()+1)%k)*t.clientWidth,behavior:'smooth'})},3500)})}
 function goTo(id){q.value='';cat='all';[...tabs.children].forEach((x,i)=>x.classList.toggle('on',i===0));render();
  const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)}}
