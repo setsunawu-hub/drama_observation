@@ -345,7 +345,7 @@ new MutationObserver(ins).observe(content,{childList:true});ins();
 tabs.addEventListener('click',function(ev){var bt=ev.target.closest?ev.target.closest('.chip'):null;if(!bt)return;var i=[].indexOf.call(tabs.children,bt),k;try{k=CATS[i][0]}catch(e){return}var go=function(){if(k==='all'){window.scrollTo(0,0);return}var el=document.getElementById('sec_'+k);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y))};setTimeout(go,60);setTimeout(go,350)},true);
 })();
 (function(){
-var NK=["Runway Baby","夜音：夜之聲","全Alpha體育學院唯一的Omega","我的木偶師戀人 番外篇","男上加男 / 心對心"];
+var NK=["1832：被賣給我的初戀","Runway Baby","夜音：夜之聲","全Alpha體育學院唯一的Omega","我的木偶師戀人 番外篇","男上加男 / 心對心"];
 var content=document.getElementById('content');
 function ins(){
 if(document.getElementById('sec_new'))return;var m=document.getElementById('sec_ai');if(!m)return;
