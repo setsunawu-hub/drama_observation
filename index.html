@@ -348,7 +348,7 @@ new MutationObserver(ins).observe(content,{childList:true});ins();
 tabs.addEventListener('click',function(ev){var bt=ev.target.closest?ev.target.closest('.chip'):null;if(!bt)return;var i=[].indexOf.call(tabs.children,bt),k;try{k=CATS[i][0]}catch(e){return}var go=function(){if(k==='all'){window.scrollTo(0,0);return}var el=document.getElementById('sec_'+k);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y))};setTimeout(go,60);setTimeout(go,350)},true);
 })();
 (function(){
-var NK=["1832：被賣給我的初戀","Runway Baby","夜音：夜之聲","全Alpha體育學院唯一的Omega","我的木偶師戀人 番外篇","男上加男 / 心對心"];
+var NK=["天鵝頌","1832：被賣給我的初戀","Runway Baby","夜音：夜之聲","全Alpha體育學院唯一的Omega","我的木偶師戀人 番外篇","男上加男 / 心對心"];
 var content=document.getElementById('content');
 function ins(){
 if(document.getElementById('sec_new'))return;var m=document.getElementById('sec_ai');if(!m)return;
@@ -363,6 +363,8 @@ new MutationObserver(ins).observe(content,{childList:true});
 })();
 (function(){if(AI.some(function(a){return a[1]==="1832：被賣給我的初戀";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["1832 Sold to My First Love", "1832：被賣給我的初戀", "DramaWave／nushort", "Kane Hale × Julian Graham", "46 集；已完結；標籤：主僕；尺度：清水。", "", "1832 年的倫敦，子爵 Julian Graham在父親過世、一場大火又讓他背上債務，家道中落，還要為重病的妹妹籌措藥費，只得找上昔日被他趕走的馬伕、如今已是富商與實業家的 Kane Hale。兩人青春年少時傾心相戀，卻被門第與身份拆散，五年後再度相逢。Kane 替他還清債務，條件是三年的服侍，昔日的主僕與戀人身份顛倒，愛恨交纏。", ""];if(b<0)b=AI.length;AI.splice(b,0,r);})();
 (function(){if(AIST.some(function(x){return x.id==="ai_1832";}))return;AIST.push({id:"ai_1832",t:"1832：被賣給我的初戀",e:"1832 Sold to My First Love",k:"1832：被賣給我的初戀",imgs:["img/799b65746703.jpg","img/d829ae5d6d59.jpg","img/3e2ea47627d1.jpg","img/fdbaaf3a42f3.jpg","img/bbc855bc445a.jpg","img/efe74e0c9a71.jpg","img/985b708d3238.jpg","img/fc959aab8a0f.jpg","img/e69b1e480e2e.jpg","img/11c657405406.jpg","img/9126d978d16d.jpg"],car:true,wall:[0],ex:true});})();
+(function(){if(AI.some(function(a){return a[1]==="天鵝頌";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["Swan Song", "天鵝頌", "ShortPeak／nushort", "Cycnus × Phylius", "16 集；已完結；標籤：神話、奇幻、虐戀；尺度：⚠️在外面不要開。", "", "阿波羅之子 Cycnus 美得讓眾神與凡人排隊等他垂青，卻從沒有人能在他床上留到天亮。凡人 Phylius 在他門前守了六個星期，要的不是一夜，而是成為那個不被趕走的人。Cycnus 笑著開出條件：徒手殺死吃人的獅子、活捉兩隻食人禿鷲、赤手拖回宙斯的公牛，三道試煉都過了，就把自己給他。Phylius 為此一次次把自己押給酒神、火神、河神與食人者的兄弟，傷痕累累，卻只換來一句「別當真」。當驕傲的神終於明白那些代價都是為了誰，他還來得及留住那個人嗎？劇本取材自希臘神話中阿波羅之子 Cycnus 的故事（奧維德《變形記》），Cycnus 在希臘文意為天鵝。", ""];if(b<0)b=AI.length;AI.splice(b,0,r);})();
+(function(){if(AIST.some(function(x){return x.id==="ai_swan";}))return;AIST.push({id:"ai_swan",t:"天鵝頌",e:"Swan Song",k:"天鵝頌",imgs:["img/106b1f13c303.jpg", "img/1736388eb8c4.jpg", "img/ea14756604d7.jpg", "img/4f6faaa15d40.jpg", "img/ce70579651c8.jpg"],car:true,wall:[0],ex:true});})();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
 const KOR=a=>a[1]!=='頂峰之吻'&&a[1]!=='1832：被賣給我的初戀'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
@@ -400,7 +402,7 @@ const esc=s=>String(s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt
 function realCard(r){return `<div class="c" id="card_${r.id}">${r.imgs?`<div class="car"><div class="tr">${r.imgs.map((u,i)=>`<img loading="lazy" decoding="async" ${i?'data-s':'src'}="${u}" alt="">`).join('')}</div><span class="cn">1/${r.imgs.length}</span></div>`:r.img?`<div class="th"><img loading="lazy" decoding="async" src="${r.img}" alt=""></div>`:''}<h3>${esc(r.t)}</h3><div class="zh">${esc(r.e)}</div><div class="meta">${esc(r.cast)}</div>${/原著小說/.test(r.note)?'<span class="tag ost">有原著小說</span>':''}${r.cand?'<span class="tag rec">真人候選</span>':''}${r.tbd?'<span class="tag">待確認</span>':''}<div class="plot">${esc(r.note)}</div></div>`}
 function nm(s){return (/×/.test(s)?s.split(/\s*×\s*/):s.split(/\s+\/\s+|\s*／\s*/)).filter(Boolean)}
 const AIVID={"Lemon & Sea Salt":"https://youtu.be/cTplJ6rldQI"};
-const AILINK={"頂峰之吻":[["剪輯影片","https://youtu.be/zNgpjwRL-XM"]]};
+const AILINK={"頂峰之吻":[["剪輯影片","https://youtu.be/zNgpjwRL-XM"]],"天鵝頌":[["原始平台","https://suikora.com/en/drama/swan-song-on-shortpeak"]]};
 function aiCard(a){const [e,z,p,pair,note,rank,plot,flag]=a;
  const st=AIST.find(x=>x.ex?(z===x.k):((z&&z.includes(x.k))||(e&&e.includes(x.k))));
  const th=st?(st.car?`<div class="car${st.land?' land':''}"><div class="tr">${st.imgs.map((u,i)=>`<img loading="lazy" decoding="async" ${i?'data-s':'src'}="${u}" alt="">`).join('')}</div><span class="cn">1/${st.imgs.length}</span></div>`:`<div class="th">${st.imgs.map(u=>`<img loading="lazy" decoding="async" src="${u}" alt="">`).join('')}</div>`):'';
@@ -504,6 +506,8 @@ var st=document.createElement('style');st.textContent='.mdl{flex:0 0 min(calc(50
 var m1={j1:"img/d829ae5d6d59.jpg",j2:"img/3e2ea47627d1.jpg",j3:"img/fdbaaf3a42f3.jpg",j4:"img/bbc855bc445a.jpg",k1:"img/efe74e0c9a71.jpg",k2:"img/985b708d3238.jpg",k3:"img/fc959aab8a0f.jpg",k4:"img/e69b1e480e2e.jpg",k5:"img/11c657405406.jpg"};
 for(var k in m1)CHARIMG['x1832_'+k]=m1[k];
 if(!CHARS.some(function(c){return c.k==="ai_1832"}))CHARS.push({n:14,c:"Julian Graham（受）× Kane Hale（攻）",w:"1832 Sold to My First Love / 1832：被賣給我的初戀",k:"ai_1832",r:"Julian：受｜Kane：攻",models:[{imgs:["x1832_j1","x1832_j2","x1832_j3","x1832_j4"],name:"Julian（受）",info:""},{imgs:["x1832_k1","x1832_k2","x1832_k3","x1832_k4","x1832_k5"],name:"Kane Hale（攻）",info:""}]});
+var m2={s_c1:"img/1736388eb8c4.jpg",s_c2:"img/4f6faaa15d40.jpg",s_p1:"img/ce70579651c8.jpg"};for(var k in m2)CHARIMG[k]=m2[k];
+if(!CHARS.some(function(c){return c.k==="ai_swan"}))CHARS.push({n:15,c:"Cycnus × Phylius",w:"Swan Song / 天鵝頌",k:"ai_swan",r:"",models:[{imgs:["s_c1","s_c2"],name:"Cycnus",info:""},{imgs:["s_p1"],name:"Phylius",info:""}]});
 charCard=function(x){
  var st=x.k&&AIST.find(function(a){return a.id===x.k});
  var th=st?'<div class="th">'+st.imgs.slice(0,1).map(function(u){return '<img loading="lazy" decoding="async" src="'+u+'" alt="">'}).join('')+'</div>':'';
@@ -699,7 +703,7 @@ render();
 
 
 (function(){if(document.getElementById('uxTick'))return;
-var TICKER="Melo真的是大開眼界🫪 姐妹們可以去看一眼⋯⋯";
+var TICKER="今天看了有史以來集數最短、尺度最大的Swan song 🫪";
 var st=document.createElement('style');
 st.textContent='#uxTick{position:relative;width:100%;height:34px;display:flex;align-items:center;background:rgba(24,21,32,.96);border-bottom:1px solid var(--line);color:var(--ac);font-size:13px;overflow:hidden}#uxTick .tk{flex:1;overflow:hidden;white-space:nowrap;position:relative;height:100%}#uxTick .tt{position:absolute;top:0;line-height:34px;padding-left:100%;animation:tkm 28s linear infinite}#uxTick:active .tt{animation-play-state:paused}#uxTick .x{width:34px;height:34px;border:0;background:none;color:#9a93ab;font-size:16px;cursor:pointer;flex:none}@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-100%)}}';
 document.head.appendChild(st);
