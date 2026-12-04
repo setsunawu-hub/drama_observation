@@ -348,7 +348,7 @@ new MutationObserver(ins).observe(content,{childList:true});ins();
 tabs.addEventListener('click',function(ev){var bt=ev.target.closest?ev.target.closest('.chip'):null;if(!bt)return;var i=[].indexOf.call(tabs.children,bt),k;try{k=CATS[i][0]}catch(e){return}var go=function(){if(k==='all'){window.scrollTo(0,0);return}var el=document.getElementById('sec_'+k);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y))};setTimeout(go,60);setTimeout(go,350)},true);
 })();
 (function(){
-var NK=["天鵝頌","1832：被賣給我的初戀","Runway Baby","夜音：夜之聲","全Alpha體育學院唯一的Omega","我的木偶師戀人 番外篇","男上加男 / 心對心"];
+var NK=["系統覆寫：冰與節奏的方程式","天鵝頌","1832：被賣給我的初戀","Runway Baby","夜音：夜之聲","全Alpha體育學院唯一的Omega","我的木偶師戀人 番外篇","男上加男 / 心對心"];
 var content=document.getElementById('content');
 function ins(){
 if(document.getElementById('sec_new'))return;var m=document.getElementById('sec_ai');if(!m)return;
@@ -365,6 +365,8 @@ new MutationObserver(ins).observe(content,{childList:true});
 (function(){if(AIST.some(function(x){return x.id==="ai_1832";}))return;AIST.push({id:"ai_1832",t:"1832：被賣給我的初戀",e:"1832 Sold to My First Love",k:"1832：被賣給我的初戀",imgs:["img/799b65746703.jpg","img/d829ae5d6d59.jpg","img/3e2ea47627d1.jpg","img/fdbaaf3a42f3.jpg","img/bbc855bc445a.jpg","img/efe74e0c9a71.jpg","img/985b708d3238.jpg","img/fc959aab8a0f.jpg","img/e69b1e480e2e.jpg","img/11c657405406.jpg","img/9126d978d16d.jpg"],car:true,wall:[0],ex:true});})();
 (function(){if(AI.some(function(a){return a[1]==="天鵝頌";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["Swan Song", "天鵝頌", "ShortPeak／nushort", "Cycnus × Phylius", "16 集；已完結；標籤：神話、奇幻、虐戀；尺度：⚠️在外面不要開；大尺度NSFW警告‼️慎入。", "", "阿波羅之子 Cycnus 美得讓眾神與凡人排隊等他垂青，卻從沒有人能在他床上留到天亮。凡人 Phylius 在他門前守了六個星期，要的不是一夜，而是成為那個不被趕走的人。Cycnus 笑著開出條件：徒手殺死吃人的獅子、活捉兩隻食人禿鷲、赤手拖回宙斯的公牛，三道試煉都過了，就把自己給他。Phylius 為此一次次把自己押給酒神、火神、河神與食人者的兄弟，傷痕累累，卻只換來一句「別當真」。當驕傲的神終於明白那些代價都是為了誰，他還來得及留住那個人嗎？劇本取材自希臘神話中阿波羅之子 Cycnus 的故事（奧維德《變形記》），Cycnus 在希臘文意為天鵝。", ""];if(b<0)b=AI.length;AI.splice(b,0,r);})();
 (function(){if(AIST.some(function(x){return x.id==="ai_swan";}))return;AIST.push({id:"ai_swan",t:"天鵝頌",e:"Swan Song",k:"天鵝頌",imgs:["img/106b1f13c303.jpg", "img/1736388eb8c4.jpg", "img/ea14756604d7.jpg", "img/4f6faaa15d40.jpg", "img/ce70579651c8.jpg"],car:true,wall:[0],ex:true});})();
+(function(){if(AI.some(function(a){return a[1]==="系統覆寫：冰與節奏的方程式";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["System Override: Equation of Ice and Beats", "系統覆寫：冰與節奏的方程式", "Anamana／nushort", "Michael Carter × Jacob Reyes", "30 集；已完結；尺度：清水。", "", "冰球隊王牌 Michael Carter 人氣爆棚，數學卻補考不及格，再掛科就要錯過地區賽與球探。學霸 Jacob Reyes 被老師指派當他的家教，兩人一見面就互看不順眼。Jacob 其實是戴面具的地下電子樂 DJ，一直瞞著嚴格的母親。偏偏一款來路不明的戀愛軟體闖進兩人手機，判定「契合度100%」，還接連派發接吻、牽手等任務，怎麼刪都刪不掉。被迫綁定的冷面學霸與校園明星，在一次次任務裡漸漸亂了心跳。"];if(b<0)AI.push(r);else AI.splice(b,0,r);})();
+(function(){if(AIST.some(function(x){return x.id==="ai_sysov";}))return;AIST.push({id:"ai_sysov",t:"系統覆寫：冰與節奏的方程式",e:"System Override: Equation of Ice and Beats",k:"系統覆寫：冰與節奏的方程式",imgs:["img/6071cfa9c5af.jpg", "img/e2643694eea6.jpg", "img/8e1eb012e5b4.jpg", "img/f171ae7085dd.jpg", "img/c34e8ba53a76.jpg", "img/1a79c3cc2112.jpg", "img/b389b4797a52.jpg"],car:true,wall:[0],ex:true});})();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
 const KOR=a=>a[1]!=='頂峰之吻'&&a[1]!=='1832：被賣給我的初戀'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
