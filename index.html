@@ -818,6 +818,43 @@ render();
 })();
 
 (function(){if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}})();
+
+(function(){
+var R=['chars','maturity','west','research','report'];
+var keys=CATS.map(function(c){return c[0]});
+var st=document.createElement('style');
+st.textContent='#mode{gap:8px}#mode .chip{flex:1;text-align:center;font-size:15px;padding:10px 12px;font-weight:700}#fm{flex-basis:100%;display:none;flex-wrap:wrap;gap:8px;align-items:center}#fm.open{display:flex}#ux2.mh{display:none}body.m-res #flt,body.m-res #ux2{display:none!important}body.m-lib #tabs .tR{display:none}body.m-res #tabs .tL{display:none}.mhide{display:none!important}#fmt{margin-left:auto}';
+document.head.appendChild(st);
+/* --- 1) 更多篩選 --- */
+var f=document.getElementById('flt'),u2=document.getElementById('ux2');
+var fm=document.createElement('div');fm.id='fm';
+[].slice.call(f.querySelectorAll('.chip')).forEach(function(b){var k=b.getAttribute('data-k');if(k==='wf'||k==='d2'||k==='d3'||k==='ep'||k==='fin'||k==='kr')fm.appendChild(b)});
+var inpN=f.querySelector('input');if(inpN)fm.appendChild(inpN);
+var tg=document.createElement('button');tg.type='button';tg.className='chip';tg.id='fmt';
+f.insertBefore(fm,f.firstChild);
+var cntEl=f.querySelector('.cnt');f.appendChild(tg);
+function badge(){var n=fm.querySelectorAll('.chip.on').length+((inpN&&inpN.value.trim())?1:0);var open=fm.classList.contains('open');tg.textContent='更多篩選'+(n?'（'+n+'）':'')+(open?' ▴':' ▾')}
+tg.onclick=function(){var o=!fm.classList.contains('open');fm.classList.toggle('open',o);if(u2)u2.classList.toggle('mh',!o);badge()};
+if(u2)u2.classList.add('mh');
+['click','input','change'].forEach(function(e){f.addEventListener(e,function(){setTimeout(badge,0)})});
+badge();
+/* --- 2) 片單 / 研究 兩個入口 --- */
+var mode=document.createElement('div');mode.className='bar';mode.id='mode';
+mode.innerHTML='<button type="button" class="chip" data-m="lib">📺 片單</button><button type="button" class="chip" data-m="res">📊 研究</button>';
+f.parentNode.insertBefore(mode,f);
+var tabs=document.getElementById('tabs');
+[].forEach.call(tabs.children,function(b,i){b.classList.add(R.indexOf(keys[i])>=0?'tR':'tL')});
+mode.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var i=b.getAttribute('data-m')==='res'?keys.indexOf(R[0]):0;tabs.children[i].click()});
+function apply(){
+ var res=R.indexOf(cat)>=0;
+ document.body.classList.toggle('m-res',res);document.body.classList.toggle('m-lib',!res);
+ [].forEach.call(mode.children,function(b){b.classList.toggle('on',(b.getAttribute('data-m')==='res')===res)});
+ var cur='';[].forEach.call(content.children,function(e){if(e.id&&e.id.indexOf('sec_')===0)cur=e.id.slice(4);e.classList.toggle('mhide',!res&&R.indexOf(cur)>=0)});
+}
+var R3=render;render=function(){R3();try{apply()}catch(e){}};
+new MutationObserver(function(){try{apply()}catch(e){}}).observe(content,{childList:true});
+render();
+})();
 </script>
 </body>
 </html>
