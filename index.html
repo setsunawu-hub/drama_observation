@@ -369,7 +369,7 @@ new MutationObserver(ins).observe(content,{childList:true});ins();
 tabs.addEventListener('click',function(ev){var bt=ev.target.closest?ev.target.closest('.chip'):null;if(!bt)return;var i=[].indexOf.call(tabs.children,bt),k;try{k=CATS[i][0]}catch(e){return}var go=function(){if(k==='all'){window.scrollTo(0,0);return}var el=document.getElementById('sec_'+k);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y))};setTimeout(go,60);setTimeout(go,350)},true);
 })();
 (function(){
-var NK=["侵蝕","系統覆寫：冰與節奏的方程式","天鵝頌","1832：被賣給我的初戀","Runway Baby","夜音：夜之聲","全Alpha體育學院唯一的Omega","我的木偶師戀人 番外篇","男上加男 / 心對心"];
+var NK=["和死對頭同居後，我淪陷了：巔峰對決","侵蝕","系統覆寫：冰與節奏的方程式","天鵝頌","1832：被賣給我的初戀","Runway Baby","夜音：夜之聲","全Alpha體育學院唯一的Omega","我的木偶師戀人 番外篇","男上加男 / 心對心"];
 var content=document.getElementById('content');
 function ins(){
 if(document.getElementById('sec_new'))return;var m=document.getElementById('sec_ai');if(!m)return;
@@ -391,6 +391,8 @@ new MutationObserver(ins).observe(content,{childList:true});
 (function(){if(AI.some(function(a){return a[1]==="侵蝕";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["", "侵蝕", "Cliff", "RED（哨兵攻）× 權泰河（嚮導受）", "創作者 RIMOmov；韓系 3D 風格 AI 漫劇；第一季已完結（7 集正片，每集片尾有彩蛋），另有第一季重製版；第二季連載中；標籤：末日、哨兵嚮導、死刑犯與看管者、雙向救贖。（韓文片名：침식）", "", "死刑犯 RED 從小在實驗室長大，逃脫時為保護一名與自己童年相似的小孩而被捕、判處死刑，性格桀驁，不肯被異能局收編為打手。嚮導權泰河任職於關押他的機構，奉命全權看管這名危險的死刑犯。封閉空間裡，滿身是傷卻不肯屈服的 RED 與表面冷靜的泰河互相試探、言語交鋒；隨著處決倒數逼近，兩人一次次接觸、打破界線，從劍拔弩張變成身體與情感上的靠近。隨著兩人的過往與高層組織的陰謀浮出水面，單純的看管任務變成一場充滿壓迫感、失控風險的雙向救贖。"];if(b<0)AI.push(r);else AI.splice(b,0,r);})();
 (function(){if(AIST.some(function(x){return x.id==="ai_erosion";}))return;AIST.push({id:"ai_erosion",t:"侵蝕",e:"侵蝕（침식）",k:"侵蝕",imgs:["img/f0310e6c0f1c.webp", "img/f22639b1d381.webp", "img/f96bee6e475f.webp"],car:true,wall:[0],ex:true});})();
 (function(){var x=AIST.find(function(a){return a.id==="ai_welldone";});if(!x||x.imgs.indexOf("img/b8042744d77d.webp")>=0)return;x.imgs=x.imgs.concat(["img/b8042744d77d.webp", "img/01de57e76fd0.webp", "img/d06657985827.webp", "img/4f5f44099c05.webp", "img/658f08a18c3f.webp", "img/87e2a1d6b12d.webp", "img/4f16d828f4ec.webp", "img/3a1efe1906df.webp"]);})();
+(function(){if(AI.some(function(a){return a[1]==="和死對頭同居後，我淪陷了：巔峰對決";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["Clash of Ice and Flame: The Pinnacle", "和死對頭同居後，我淪陷了：巔峰對決", "nushort", "詹姆斯・哈里森 × 亞當・卡特", "10 集；已完結；難得的橫屏重製版（第一季《和死對頭同居後，我淪陷了》的全新重製長版）；同系列：第一季全 39 集、第二季全 1 集；標籤：雙強、攻受互換、宿敵、冰球。", "", "冰場宿敵亞當與詹姆斯，因兩隊合併被迫成了隊友，更成了同住一個屋簷下的繼兄弟。從更衣室裡的針鋒相對，到發燒時的貼身照料，兩人一次次在對方面前失控。好不容易走到一起，偶像球星羅賓遜．班克斯卻設局陷害詹姆斯，初戀伊森突然歸來，一份遠在多倫多的合約更逼得兩人面對分離。"];if(b<0)AI.push(r);else AI.splice(b,0,r);})();
+(function(){if(AIST.some(function(x){return x.id==="ai_pinnacle";}))return;AIST.push({id:"ai_pinnacle",t:"和死對頭同居後，我淪陷了：巔峰對決",e:"Clash of Ice and Flame: The Pinnacle",k:"和死對頭同居後，我淪陷了：巔峰對決",imgs:["img/9489035fe874.webp", "img/81d6c4280d41.webp", "img/268f6e47cc57.webp", "img/03489b638f18.webp", "img/d81dca43fd60.webp", "img/32afa02b354f.webp"],car:true,wall:[0],ex:true});})();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
 const KOR=a=>a[1]!=='頂峰之吻'&&a[1]!=='1832：被賣給我的初戀'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
