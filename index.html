@@ -336,12 +336,13 @@ var WP=[
 ["RenderMind（製作方）","Animatic Media 的企業 AI 影片平台，官網列有微短劇系列用途。屬製作方，不是觀看平台。",[["官網","https://www.animaticmedia.com/rendermind"]]],
 ["Melo","韓國 PLAX（플랙스뉴럴랩스，首爾）營運的短劇串流平台，主打言情、奇幻言情與 BL；網站頁尾登記的公司為新加坡 ARU LABS PTE LTD。iPhone 沒有 App Store 版本，用 Safari 開官網後「加入主畫面」就能像 App 一樣放在桌面。",[["官網","https://melo.watch/"],["Google Play","https://play.google.com/store/apps/details?id=com.plax.melo"]]],
 ["Cliff","韓國 NettY（(주)네티，京畿道河南市）營運的 AI 短劇平台，主打韓國 AI BL 系列。商店上有其他同名 App，此為 NettY 版（開發商 Netty Co., Ltd.）。",[["官網","https://watchcliff.com/en"],["App Store","https://apps.apple.com/us/app/cliff-ai-drama/id6810959713"],["Google Play","https://play.google.com/store/apps/details?id=com.netty.cliff"]]],
-["Novela Play","韓國 Novela Studio（노벨라스튜디오，首爾）營運的女性向 AI 劇平台，橫屏播放，主打言情、奇幻言情與 BL。",[["App Store","https://apps.apple.com/us/app/novelaplay-romance-drama-tv/id6781168884"],["Google Play","https://play.google.com/store/apps/details?id=so.novelaplay"]]]
+["Novela Play","韓國 Novela Studio（노벨라스튜디오，首爾）營運的女性向 AI 劇平台，橫屏播放，主打言情、奇幻言情與 BL。",[["App Store","https://apps.apple.com/us/app/novelaplay-romance-drama-tv/id6781168884"],["Google Play","https://play.google.com/store/apps/details?id=so.novelaplay"]]],
+["nushort","本資料庫多數 AI 劇的觀看平台。iPhone 沒有 App Store 版本，用 Safari 開網站後「加入主畫面」就能像 App 一樣放在桌面。營運公司與國家尚未核實，因此沒有放。",[]]
 ];
 var NOTE="";
 function html(){
 var h='<div id="sec_west"></div><h2>推薦 AI 劇平台</h2><p class="hint">連結皆為搜尋到的官方商店或官網頁面。</p>';
-WP.forEach(function(p,ix){if(ix===0||ix===4||ix===6){h+=(ix?'</div>':'')+'<h3 style="margin:14px 0 8px">'+(ix===0?'歐美 App 平台':ix===4?'歐美 製作方':'韓國 App 平台')+'</h3><div class="grid">'}h+='<div class="c"><h3>'+p[0]+'</h3><div class="plot">'+p[1]+'</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">'+p[2].map(function(l){return '<a class="btn" href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+l[0]+' ↗</a>'}).join('')+'</div></div>'});
+WP.forEach(function(p,ix){if(ix===0||ix===4||ix===6||ix===9){h+=(ix?'</div>':'')+'<h3 style="margin:14px 0 8px">'+(ix===0?'歐美 App 平台':ix===4?'歐美 製作方':ix===9?'其他平台':'韓國 App 平台')+'</h3><div class="grid">'}h+='<div class="c"><h3>'+p[0]+'</h3><div class="plot">'+p[1]+'</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">'+p[2].map(function(l){return '<a class="btn" href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+l[0]+' ↗</a>'}).join('')+'</div></div>'});
 return h+'</div>'}
 var content=document.getElementById('content'),tabs=document.getElementById('tabs');
 function ins(){if(document.getElementById('sec_west'))return;var m=document.getElementById('sec_research');if(m){m.insertAdjacentHTML('beforebegin',html());var sh=true;try{sh=(cat==='all'||cat==='west')}catch(e){}var n=document.getElementById('sec_west');while(n&&n!==m){n.style.display=sh?'':'none';n=n.nextElementSibling}}}
