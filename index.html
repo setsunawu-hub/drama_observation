@@ -10,6 +10,14 @@
 <meta property="og:url" content="https://setsunawu-hub.github.io/drama_observation/">
 <meta property="og:locale" content="zh_TW">
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14121a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BL 片單">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BL 影劇推薦片單資料庫</title>
 <style>
@@ -808,6 +816,8 @@ var G2=goTo;goTo=function(id){ALL=true;G2(id)};
 q.addEventListener('input',function(){if(!q.value.trim()){ALL=false;lim=24}});
 render();
 })();
+
+(function(){if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}})();
 </script>
 </body>
 </html>
