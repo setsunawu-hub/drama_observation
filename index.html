@@ -331,6 +331,7 @@ var WP=[
 ["My Muse（Holywater）","烏克蘭 Holywater 旗下的 AI 生成影集 App（開發商 Zereli Limited）；Fox 以製作內容換取 Holywater 股權。",[["App Store","https://apps.apple.com/app/id6738098034"]]],
 ["StoReel","AI 原生短劇平台，另有創作工具 Canvas；2026 年 3 月公布 3,400 萬美元資金。母公司為北京團隊，主打北美市場，並非純歐美背景。",[["App Store","https://apps.apple.com/app/id6502895473"]]],
 ["Anamana","新加坡 AI 原生微連續劇平台，2025 年成立；自有 App，並發佈到 YouTube、TikTok。",[["App Store","https://apps.apple.com/us/app/anamana-short-form-series/id6753784864"],["Google Play","https://play.google.com/store/apps/details?id=com.dreamtech.toontoon"],["官網","https://anamana.com"]]],
+["Patreon","美國創作者會員訂閱平台，總部在舊金山，2013 年由音樂人 Jack Conte 與 Sam Yam 創辦；創作者設定會員方案，向粉絲收訂閱贊助並發佈獨家內容。不是 AI 劇 App，是創作者的付費內容平台；本資料庫的 Well, done. 有放在這裡。",[["官網","https://www.patreon.com"]]],
 ["Morphic（製作方）","美國矽谷 AI 公司，首部原創動畫為 DQN；官方說明可供微短劇製作使用。屬製作工具／工作室，不是觀看平台。",[["官網","https://morphic.com"]]],
 ["RenderMind（製作方）","Animatic Media 的企業 AI 影片平台，官網列有微短劇系列用途。屬製作方，不是觀看平台。",[["官網","https://www.animaticmedia.com/rendermind"]]],
 ["Melo","韓國 PLAX（플랙스뉴럴랩스，首爾）營運的短劇串流平台，主打言情、奇幻言情與 BL；網站頁尾登記的公司為新加坡 ARU LABS PTE LTD。",[["官網","https://melo.watch/"],["Google Play","https://play.google.com/store/apps/details?id=com.plax.melo"]]],
@@ -340,7 +341,7 @@ var WP=[
 var NOTE="";
 function html(){
 var h='<div id="sec_west"></div><h2>推薦 AI 劇平台</h2><p class="hint">連結皆為搜尋到的官方商店或官網頁面。</p>';
-WP.forEach(function(p,ix){if(ix===0||ix===3||ix===5){h+=(ix?'</div>':'')+'<h3 style="margin:14px 0 8px">'+(ix===0?'歐美 App 平台':ix===3?'歐美 製作方':'韓國 App 平台')+'</h3><div class="grid">'}h+='<div class="c"><h3>'+p[0]+'</h3><div class="plot">'+p[1]+'</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">'+p[2].map(function(l){return '<a class="btn" href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+l[0]+' ↗</a>'}).join('')+'</div></div>'});
+WP.forEach(function(p,ix){if(ix===0||ix===4||ix===6){h+=(ix?'</div>':'')+'<h3 style="margin:14px 0 8px">'+(ix===0?'歐美 App 平台':ix===4?'歐美 製作方':'韓國 App 平台')+'</h3><div class="grid">'}h+='<div class="c"><h3>'+p[0]+'</h3><div class="plot">'+p[1]+'</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">'+p[2].map(function(l){return '<a class="btn" href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+l[0]+' ↗</a>'}).join('')+'</div></div>'});
 return h+'</div>'}
 var content=document.getElementById('content'),tabs=document.getElementById('tabs');
 function ins(){if(document.getElementById('sec_west'))return;var m=document.getElementById('sec_research');if(m){m.insertAdjacentHTML('beforebegin',html());var sh=true;try{sh=(cat==='all'||cat==='west')}catch(e){}var n=document.getElementById('sec_west');while(n&&n!==m){n.style.display=sh?'':'none';n=n.nextElementSibling}}}
