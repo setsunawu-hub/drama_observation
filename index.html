@@ -412,7 +412,7 @@ function realCard(r){return `<div class="c" id="card_${r.id}">${r.imgs?`<div cla
 function nm(s){return (/×/.test(s)?s.split(/\s*×\s*/):s.split(/\s+\/\s+|\s*／\s*/)).filter(Boolean)}
 const AIVID={"Lemon & Sea Salt":"https://youtu.be/cTplJ6rldQI"};
 const AILINK={"頂峰之吻":[["剪輯影片","https://youtu.be/zNgpjwRL-XM"]],"天鵝頌":[["原始平台","https://suikora.com/en/drama/swan-song-on-shortpeak"]]};
-const PLK={"anamana":"https://anamana.com","melo":"https://melo.watch/","cliff":"https://watchcliff.com/en","novelaplay":"https://apps.apple.com/us/app/novelaplay-romance-drama-tv/id6781168884","patreon":"https://www.patreon.com","storeel":"https://apps.apple.com/app/id6502895473"};
+const PLK={"nushort":"https://nushort.net/","anamana":"https://nushort.net/","melo":"https://nushort.net/","cliff":"https://nushort.net/","novelaplay":"https://nushort.net/","patreon":"https://nushort.net/","storeel":"https://nushort.net/"};
 function platHtml(p){return String(p||'').split(/([／\/])/).map(function(t){var k=t.trim().toLowerCase().replace(/\s+/g,'');return PLK[k]?'<a href="'+PLK[k]+'" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline dotted">'+esc(t)+'</a>':esc(t)}).join('')}
 function aiCard(a){const [e,z,p,pair,note,rank,plot,flag]=a;
  const st=AIST.find(x=>x.ex?(z===x.k):((z&&z.includes(x.k))||(e&&e.includes(x.k))));
