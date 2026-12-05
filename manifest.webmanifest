@@ -1,6 +1,6 @@
 {
- "name": "BL 影劇推薦片單資料庫",
- "short_name": "BL 片單",
+ "name": "BL Drama Discovery",
+ "short_name": "BL Drama Discovery",
  "description": "AI 真人短劇、真人影集與電影的片單資料庫，附直接觀看連結",
  "lang": "zh-Hant",
  "start_url": "./",
