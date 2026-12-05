@@ -572,23 +572,25 @@ window.addEventListener('hashchange',()=>setCat(location.hash.slice(1)||'all',tr
 setCat(location.hash.slice(1)||'all',true)}
 (function(){
 var st=document.createElement('style');st.textContent='#flt{align-items:center}#flt select,#flt input{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:7px 10px;font-size:13px;max-width:100%}#flt input{min-width:130px;flex:1}#flt .cnt{color:var(--mu);font-size:12.5px}.lkr{text-align:right;margin-top:6px;clear:both}.lk{background:none;border:1px solid var(--line);color:var(--mu);border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer}.lk:hover{color:var(--tx)}';document.head.appendChild(st);
-var F={qs:0,wf:0,d2:0,d3:0,ep:0,pl:'',nm:''};
-function on(){return !!(F.qs||F.wf||F.d2||F.d3||F.ep||F.pl||F.nm)}
+var F={qs:0,wf:0,d2:0,d3:0,ep:0,fin:0,ong:0,kr:0,pl:'',nm:''};
+function on(){return !!(F.qs||F.wf||F.d2||F.d3||F.ep||F.fin||F.ong||F.kr||F.pl||F.nm)}
 function toks(s){return String(s||'').split(/[／\/]/).map(function(t){return t.replace(/\s*@.*$/,'').trim()}).filter(Boolean)}
 function pk(t){return t.toLowerCase().replace(/\s+/g,'').replace(/（.*?）/g,'')}
 function aiOk(a){var n=a[4]||'',z=a[1]||'';
  if(F.qs||F.wf){if(!((F.qs&&/尺度：清水/.test(n))||(F.wf&&/⚠️在外面不要開/.test(n))))return false}
  if(F.d2||F.d3){if(!((F.d2&&/^二搭/.test(n))||(F.d3&&/^三搭/.test(n))))return false}
  if(F.ep&&!(/番外/.test(n)||/番外/.test(z)))return false;
+ if(F.fin||F.ong){if(!((F.fin&&/已完結/.test(n))||(F.ong&&/連載中|停更/.test(n))))return false}
+ if(F.kr&&!/韓國製作/.test(n))return false;
  if(F.pl&&toks(a[2]).map(pk).indexOf(F.pl)<0)return false;
  if(F.nm&&String(a[3]||'').toLowerCase().indexOf(F.nm)<0)return false;
  return true}
-function realOk(r){if(F.qs||F.wf||F.d2||F.d3||F.ep||F.pl)return false;return !F.nm||String(r.cast||'').toLowerCase().indexOf(F.nm)>=0}
+function realOk(r){if(F.qs||F.wf||F.d2||F.d3||F.ep||F.fin||F.ong||F.kr||F.pl)return false;return !F.nm||String(r.cast||'').toLowerCase().indexOf(F.nm)>=0}
 var P={};AI.forEach(function(a){var seen={};toks(a[2]).forEach(function(t){var k=pk(t);if(seen[k])return;seen[k]=1;(P[k]=P[k]||{n:t,c:0}).c++})});
 var bar=document.createElement('div');bar.className='bar';bar.id='flt';
 var chips=[];
 function chip(label,key){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;b.setAttribute('data-k',key);b.onclick=function(){F[key]=F[key]?0:1;b.classList.toggle('on',!!F[key]);go()};chips.push(b);bar.appendChild(b)}
-chip('清水','qs');chip('⚠️在外面不要開','wf');chip('二搭','d2');chip('三搭','d3');chip('有番外','ep');
+chip('清水','qs');chip('⚠️在外面不要開','wf');chip('二搭','d2');chip('三搭','d3');chip('有番外','ep');chip('已完結','fin');chip('連載中','ong');chip('韓國製作','kr');
 var sel=document.createElement('select');sel.setAttribute('aria-label','平台');
 var o0=document.createElement('option');o0.value='';o0.textContent='平台：全部';sel.appendChild(o0);
 var ks=Object.keys(P).sort(function(a,b){return P[b].c-P[a].c||(P[a].n<P[b].n?-1:1)});var gi=ks.indexOf('ig'),yi=ks.indexOf('youtube');if(gi>yi&&yi>=0){ks.splice(gi,1);ks.splice(yi,0,'ig')}ks.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=P[k].n+'（'+P[k].c+'）';sel.appendChild(o)});
@@ -598,7 +600,7 @@ var clr=document.createElement('button');clr.type='button';clr.className='chip';
 var cnt=document.createElement('span');cnt.className='cnt';bar.appendChild(cnt);
 tabs.parentNode.insertBefore(bar,tabs);
 function sync(){chips.forEach(function(b){b.classList.toggle('on',!!F[b.getAttribute('data-k')])});sel.value=F.pl;if(inp.value.trim().toLowerCase()!==F.nm)inp.value=F.nm;clr.style.display=on()?'':'none';if(!on())cnt.textContent=''}
-function clearF(silent){F={qs:0,wf:0,d2:0,d3:0,ep:0,pl:'',nm:''};sync();if(!silent)render()}
+function clearF(silent){F={qs:0,wf:0,d2:0,d3:0,ep:0,fin:0,ong:0,kr:0,pl:'',nm:''};sync();if(!silent)render()}
 function go(){if(cat!=='all')tabs.children[0].click();sync();render()}
 var R0=render,HIDE={chars:1,maturity:1,research:1,report:1};
 render=function(){
