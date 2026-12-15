@@ -791,13 +791,13 @@ render();
 
 
 (function(){if(document.getElementById('uxTick'))return;
-var TICKER="眾多韓國創作者的作品在 Cliff 上架啦！";
+var TICKERS=["眾多韓國創作者的作品在 Cliff 上架啦！","《Well, Done》《Mark》皆已更新於 Novela Play，NC 高清版於三週後上架"],TICKER=TICKERS[0];
 var st=document.createElement('style');
 st.textContent='#uxTick{position:relative;width:100%;height:34px;display:flex;align-items:center;background:rgba(24,21,32,.96);border-bottom:1px solid var(--line);color:var(--ac);font-size:13px;overflow:hidden}#uxTick .tk{flex:1;overflow:hidden;white-space:nowrap;position:relative;height:100%}#uxTick .tt{position:absolute;top:0;line-height:34px;padding-left:100%;animation:tkm 28s linear infinite}#uxTick:active .tt{animation-play-state:paused}#uxTick .x{width:34px;height:34px;border:0;background:none;color:#9a93ab;font-size:16px;cursor:pointer;flex:none}@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-100%)}}';
 document.head.appendChild(st);
 var d=document.createElement('div');d.id='uxTick';
 d.innerHTML='<div class="tk"><div class="tt"></div></div><button class="x" aria-label="close">✕</button>';
-d.querySelector('.tt').textContent='📢 '+TICKER;
+var ti=0,tt=d.querySelector('.tt');tt.textContent='📢 '+TICKERS[0];tt.addEventListener('animationiteration',function(){ti=(ti+1)%TICKERS.length;tt.textContent='📢 '+TICKERS[ti]});
 d.querySelector('.x').onclick=function(){d.remove()};
 document.body.insertBefore(d,document.body.firstChild);
 })();
