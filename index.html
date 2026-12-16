@@ -339,7 +339,7 @@ if(!AIST.find(function(x){return x.id==="ai_love";}))AIST.push({id:"ai_love",t:"
 (function(){var r=AI.find(function(a){return a[1]==="夜音：夜之聲";});if(r){r[4]="韓國製作；尺度：⚠️在外面不要開。";r[6]="我想要的，就會奪過來。哪怕將它摧毀。";}var c=AIST.find(function(x){return x.id==="ai_yeyin";});if(c){c.imgs=["img/b748080a972f.webp", "img/b6a6554d0193.webp", "img/1a0d8e824386.webp", "img/c975b6de65f0.webp", "img/9f237f9f5c6e.webp"];c.car=true;c.land=true;c.wall=[0];}})();
 (function(){var i=AI.findIndex(function(a){return a[1].indexOf("男上加男")===0;}),j=AI.findIndex(function(a){return a[1]==="海盜王子：海怪的新郎";});if(i>=0&&j>i){var r=AI.splice(i,1)[0];AI.splice(j,0,r)}})();
 (function(){var i=AI.findIndex(function(a){return a[0]==="OFFSET";}),j=AI.findIndex(function(a){return a[0].indexOf("The story of Rian")===0;});if(i>=0&&j>=0&&i!==j+1){var r=AI.splice(i,1)[0];if(i<j)j--;AI.splice(j+1,0,r)}})();
-var XL={"Well, done.":"https://x.com/mtyt_studio","侵蝕":"https://x.com/rimo_mov","NO WAY OUT":"https://x.com/rimo_mov","OFFSET":"https://x.com/Rhett0414","7 Days till Die":"https://x.com/killthat_d","Off Duty":"https://x.com/killthat_d","Runway Baby":"https://x.com/beluluga_film","NOCTURNE":"https://x.com/beluluga_film","DO OR DIE":"https://x.com/xianxiandudu","The Beast King’s Substitute Bride":"https://www.instagram.com/zephyrverse02","Oath of the Wolf Knight":"https://www.instagram.com/zephyrverse02","My Bully, My Stepbrother":"https://www.instagram.com/zephyrverse02","Fooling My Amnesiac Rival Into Being My Sub":"https://www.instagram.com/zephyrverse02"};
+var XL={"Well, done.":"https://x.com/mtyt_studio","侵蝕":"https://x.com/rimo_mov","NO WAY OUT":"https://x.com/rimo_mov","OFFSET":"https://x.com/Rhett0414","7 Days till Die":"https://x.com/killthat_d","Off Duty":"https://x.com/killthat_d","Runway Baby":"https://x.com/beluluga_film","NOCTURNE":"https://x.com/beluluga_film","DO OR DIE":"https://x.com/xianxiandudu","The Beast King’s Substitute Bride":"https://www.instagram.com/zephyrverse02","Oath of the Wolf Knight":"https://www.instagram.com/zephyrverse02","My Bully, My Stepbrother":"https://www.instagram.com/zephyrverse02","Fooling My Amnesiac Rival Into Being My Sub":"https://www.instagram.com/zephyrverse02","Love At First Lie":"https://www.instagram.com/itsnormalla"};
 (function(){if(AI.some(function(a){return a[1]==="全Alpha體育學院唯一的Omega";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["The Only Omega at an All-Alpha Sports Academy", "全Alpha體育學院唯一的Omega", "StoReel／nushort", "Jasper Croft × Callum Sterling", "32 集；已完結；標籤：校園、雙胞胎；尺度：清水。", "", "為了替摔斷腿的雙胞胎哥哥保住皇家杯首發席位，學建築的賈斯珀貼上抑制貼，頂著哥哥的名字走進全是Alpha的賽艇集訓營。偏偏他的室友是哥哥的死對頭、隊長卡勒姆。一次水上覆測讓卡勒姆看穿了替身，也讓兩個人有了同一個不能說的秘密。", ""];if(b<0)b=AI.length;AI.splice(b,0,r);})();
 (function(){if(AIST.some(function(x){return x.id==="ai_alphaacad";}))return;AIST.push({id:"ai_alphaacad",t:"全Alpha體育學院唯一的Omega",e:"The Only Omega at an All-Alpha Sports Academy",k:"全Alpha體育學院唯一的Omega",imgs:["img/5418599d1634.webp", "img/41cb3e160f7e.webp", "img/747ac6575791.webp", "img/e0c26f1402b9.webp", "img/1203d5f3f874.webp", "img/868507648d24.webp", "img/64b908fb7614.webp", "img/e14cbcaec344.webp", "img/2c3c398102c0.webp"],car:true,wall:[0],ex:true});})();
 (function(){
@@ -406,6 +406,8 @@ new MutationObserver(ins).observe(content,{childList:true});
 (function(){var r=AI.find(function(a){return a[0]==="The story of Rian and the twins Lucas & Lucius";});if(!r)return;r[1]="難以承受的雙份";r[0]="Two Much to Handle";r[4]=String(r[4]).replace("英文片名 Two Much to Handle；","").replace("已上架 Cliff（創作者 lanceliu）。","");if(r[4].indexOf("lanceliu")<0)r[4]=r[4].replace(/[。]?$/,"。")+"已上架 Cliff（創作者 lanceliu）；原 IG 英文名：The story of Rian and the twins Lucas & Lucius。";var x=AIST.find(function(a){return a.id==="ai_rian";});if(x){x.t="Two Much to Handle";x.e="Two Much to Handle";x.k="Two Much to Handle";}})();
 (function(){var r=AI.find(function(a){return a[0]==="OFFSET";});if(!r)return;if(!r[4])r[4]="連載中；EP13 預告中（Theo 與 Rhett 的第一次約會）。";})();
 (function(){if(!AIST.some(function(x){return x.id==="ai_divorcep";}))AIST.push({id:"ai_divorcep",t:"離婚冷靜期：被Alpha保鏢標記",e:"Divorce Pending: Claimed by the Alpha Bodyguard",k:"Divorce Pending",imgs:["img/7d70e45c95a7.webp","img/68157dbe2df1.webp","img/b0963b8f9310.webp","img/893b19ad9bf1.webp","img/0031b430a8ae.webp","img/887dab991bda.webp","img/3eae0313b4c6.webp"],car:true,wall:[0]});})();
+(function(){if(AI.some(function(a){return a[0]==="Love At First Lie";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["Love At First Lie","","Cliff","Kallum × Valentin","23 集正片＋1 集特別篇；創作者 itsnormalla；標籤：BL、現代、救贖、初戀、財閥攻；Cliff 頁面顯示 2026/12/14 更新。","","故事發生在紐約，億萬富豪 Kallum 與神祕又極具吸引力的年輕藝術系學生 Valentin 逐漸陷入一場充滿慾望、執念、謊言與危險的情感遊戲。作品主打身分差距、初戀與救贖。",""];if(b<0)AI.push(r);else AI.splice(b,0,r)})();
+(function(){if(!AIST.some(function(x){return x.id==="ai_lafl";}))AIST.push({id:"ai_lafl",t:"",e:"Love At First Lie",k:"Love At First Lie",imgs:["img/a945f6eb8520.webp"],car:false,wall:[0]})})();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
 const KOR=a=>a[1]!=='頂峰之吻'&&a[1]!=='1832：被賣給我的初戀'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
@@ -880,16 +882,16 @@ render();
 })();
 (function(){
 /* 更新日期（YYYY-MM-DD，key = 英文名或中文名）；每日排程負責維護 */
-var UPD={"NOCTURNE":"2026-12-12","NO WAY OUT":"2026-12-11","Well, done.":"2026-12-10","侵蝕":"2026-12-07","Two Much to Handle":"2026-12-15"};
+var UPD={"NOCTURNE":"2026-12-12","NO WAY OUT":"2026-12-11","Well, done.":"2026-12-10","侵蝕":"2026-12-07","Two Much to Handle":"2026-12-15","Love At First Lie":"2026-12-14"};
 var BMK='bl_bm',NEW_DAYS=7,LATEST_DAYS=14;
-var st=document.createElement('style');st.textContent='.c{position:relative}.c .upd{position:absolute;left:0;top:0;background:#1f8f4e;color:#fff;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.5px;padding:6px 9px;border-radius:12px 0 10px 0;z-index:3}.c .bm{position:absolute;right:8px;top:8px;z-index:3;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:17px;line-height:32px;padding:0;cursor:pointer}.c .bm.on{color:#ffc83d}';document.head.appendChild(st);
+var st=document.createElement('style');st.textContent='.c{position:relative}.c .upd{position:absolute;left:0;top:0;background:#1f8f4e;color:#fff;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.5px;padding:6px 9px;border-radius:12px 0 10px 0;z-index:3}.c .upd.si{position:static;display:inline-block;margin:0 0 8px;border-radius:8px}.c .bm{position:absolute;right:8px;top:8px;z-index:3;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:17px;line-height:32px;padding:0;cursor:pointer}.c .bm.on{color:#ffc83d}';document.head.appendChild(st);
 function today(){return new Date(Date.now()+288e5).toISOString().slice(0,10)}
 function ago(d){return Math.round((Date.parse(today())-Date.parse(d))/864e5)}
 function key(a){return a[0]||a[1]}
 function bms(){try{return JSON.parse(store.get(BMK)||'[]')}catch(e){return[]}}
 function setBms(x){store.set(BMK,JSON.stringify(x))}
 var A1=aiCard;aiCard=function(a){var h=A1(a),k=key(a),u=UPD[k],extra='';
- if(u&&ago(u)<=NEW_DAYS&&ago(u)>=0)extra+='<span class="upd">'+u.slice(5).replace('-','.')+' UPDATE</span>';
+ if(u&&ago(u)<=NEW_DAYS&&ago(u)>=0)extra+='<span class="upd'+(/class="car/.test(h)?'':' si')+'">'+u.slice(5).replace('-','.')+' UPDATE</span>';
  var on=bms().indexOf(k)>=0;
  extra+='<button type="button" class="bm'+(on?' on':'')+'" data-bk="'+esc(k)+'" aria-label="收藏">'+(on?'★':'☆')+'</button>';
  return h.replace(/^(<div class="c"[^>]*>)/,'$1'+extra)};
