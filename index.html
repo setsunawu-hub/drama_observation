@@ -407,7 +407,7 @@ new MutationObserver(ins).observe(content,{childList:true});
 (function(){var r=AI.find(function(a){return a[0]==="OFFSET";});if(!r)return;if(!r[4])r[4]="連載中；EP13 預告中（Theo 與 Rhett 的第一次約會）。";})();
 (function(){if(!AIST.some(function(x){return x.id==="ai_divorcep";}))AIST.push({id:"ai_divorcep",t:"離婚冷靜期：被Alpha保鏢標記",e:"Divorce Pending: Claimed by the Alpha Bodyguard",k:"Divorce Pending",imgs:["img/7d70e45c95a7.webp","img/68157dbe2df1.webp","img/b0963b8f9310.webp","img/893b19ad9bf1.webp","img/0031b430a8ae.webp","img/887dab991bda.webp","img/3eae0313b4c6.webp"],car:true,wall:[0]});})();
 (function(){if(AI.some(function(a){return a[0]==="Love At First Lie";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["Love At First Lie","愛在第一個謊言","Cliff","Kallum × Valentin","連載中；已更新至第 25 集（另有 3 集特別篇）；創作者 itsnormalla；標籤：BL、現代、救贖、初戀、財閥攻；Cliff 頁面顯示 2026/12/16 更新。","","故事發生在紐約，億萬富豪 Kallum 與神祕又極具吸引力的年輕藝術系學生 Valentin 逐漸陷入一場充滿慾望、執念、謊言與危險的情感遊戲。作品主打身分差距、初戀與救贖。",""];if(b<0)AI.push(r);else AI.splice(b,0,r)})();
-(function(){if(!AIST.some(function(x){return x.id==="ai_lafl";}))AIST.push({id:"ai_lafl",t:"愛在第一個謊言",e:"Love At First Lie",k:"Love At First Lie",imgs:["img/a945f6eb8520.webp"],car:false,wall:[0]})})();
+(function(){if(!AIST.some(function(x){return x.id==="ai_lafl";}))AIST.push({id:"ai_lafl",t:"愛在第一個謊言",e:"Love At First Lie",k:"Love At First Lie",imgs:["img/a945f6eb8520.webp","img/8b935a3197bf.webp","img/9f8f4487bca4.webp","img/f8c196b7cd8d.webp","img/8e8faff14be9.webp"],car:true,wall:[0]})})();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
 const KOR=a=>a[1]!=='頂峰之吻'&&a[1]!=='1832：被賣給我的初戀'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
@@ -892,7 +892,7 @@ function key(a){return a[0]||a[1]}
 function bms(){try{return JSON.parse(store.get(BMK)||'[]')}catch(e){return[]}}
 function setBms(x){store.set(BMK,JSON.stringify(x))}
 var A1=aiCard;aiCard=function(a){var h=A1(a),k=key(a),u=UPD[k],extra='';
- if(u&&ago(u)<=NEW_DAYS&&ago(u)>=0)extra+='<span class="upd'+(/class="car/.test(h)?'':' si')+'">'+u.slice(5).replace('-','.')+' UPDATE</span>';
+ if(u&&ago(u)<=NEW_DAYS&&ago(u)>=0)extra+='<span class="upd'+(/class="car land/.test(h)?'':' si')+'">'+u.slice(5).replace('-','.')+' UPDATE</span>';
  var on=bms().indexOf(k)>=0;
  extra+='<button type="button" class="bm'+(on?' on':'')+'" data-bk="'+esc(k)+'" aria-label="收藏">'+(on?'★':'☆')+'</button>';
  return h.replace(/^(<div class="c"[^>]*>)/,'$1'+extra)};
