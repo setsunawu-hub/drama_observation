@@ -960,8 +960,8 @@ function piece(p){
  if(x=q.match(/^（剩 (\d+) 天）$/))return '('+x[1]+' days left)';
  if(x=q.match(/^▾ 同系列另 (\d+) 部$/))return '▾ '+x[1]+' more in this series';
  if(x=q.match(/^推薦角色 (.+)$/))return 'Featured '+nm(x[1]);
- if(x=q.match(/^(.+) 劇照$/))return titles(TM[x[1]]||nm(x[1]))+' stills';
- if(x=q.match(/^(.+) 角色建模$/))return nm(x[1])+' character model';
+ if(x=q.match(/^(.+) 劇照$/))return piece(x[1])+' stills';
+ if(x=q.match(/^(.+) 角色建模$/))return piece(x[1])+' character model';
  if(x=q.match(/^🔎 篩選與收藏(（\d+）)?( [▴▾])$/))return '🔎 Filters & Favorites'+(x[1]?' ('+x[1].replace(/[（）]/g,'')+')':'')+x[2];
  if(x=q.match(/^(.+)（(\d+)）$/)){var a=piece(x[1]);if(!cjk(a))return a+' ('+x[2]+')'}
  if(x=q.match(/^(.+)（(\d+)\/(\d+)）$/)){var a2=TM[x[1]];if(a2)return a2+' ('+x[2]+'/'+x[3]+')'}
@@ -1022,7 +1022,7 @@ function setLang(l){
  btn.textContent=l==='en'?'繁中':'EN';btn.setAttribute('aria-label',l==='en'?'切換為繁體中文':'Switch to English');
  if(l==='en'){
   if(I){mo.disconnect();applyAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
-  else if(!loading){loading=true;var s=document.createElement('script');s.src='i18n-en.js?v=1';s.onload=function(){I=window.I18N;buildTM();if(lang==='en'){applyAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}};document.head.appendChild(s)}
+  else if(!loading){loading=true;var s=document.createElement('script');s.src='i18n-en.js?v=2';s.onload=function(){I=window.I18N;buildTM();if(lang==='en'){applyAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}};document.head.appendChild(s)}
  }else{mo.disconnect();revert();if(origTitle)document.title=origTitle}
 }
 var origTitle=document.title;
