@@ -921,6 +921,16 @@ var R4=render;render=function(){
  var n=x.length,cn=flt.querySelector('.cnt');if(cn)cn.textContent='符合 '+n+' 部'};
 render();
 })();
+(function(){
+var st=document.createElement('style');st.textContent='.tag{font-size:12.5px;padding:2px 8px}details summary{padding:9px 0;min-height:36px;display:list-item}.c .lk,.c .btn{min-height:36px}.c{content-visibility:auto;contain-intrinsic-size:auto 320px}.wall.h{grid-template-rows:repeat(1,173px)}.still .act{bottom:auto;top:6px;right:6px}.still .act *{font-size:11px;padding:3px 8px;min-height:0}#tabs{position:sticky;top:0;z-index:30;background:var(--bg,#14121a);padding-top:6px;padding-bottom:6px}#ftog{margin:6px 0 2px}body:not(.fopen) #flt,body:not(.fopen) #ux2{display:none}';document.head.appendChild(st);
+var flt=document.getElementById('flt');if(!flt)return;
+var b=document.createElement('button');b.type='button';b.id='ftog';b.className='chip';b.setAttribute('aria-expanded','false');
+function lab(){var n=document.querySelectorAll('#flt .chip.on,#ux2 .chip.on').length;[].forEach.call(document.querySelectorAll('#flt select,#ux2 select'),function(s){if(s.value)n++});b.textContent='🔎 篩選與收藏'+(n?'（'+n+'）':'')+(document.body.classList.contains('fopen')?' ▴':' ▾')}
+b.onclick=function(){var o=document.body.classList.toggle('fopen');b.setAttribute('aria-expanded',o?'true':'false');lab()};
+var f1=document.getElementById('flt'),f2=document.getElementById('ux2'),first=f1;if(f2&&(f1.compareDocumentPosition(f2)&Node.DOCUMENT_POSITION_PRECEDING))first=f2;first.parentNode.insertBefore(b,first);
+document.addEventListener('click',function(){setTimeout(lab,50)},true);document.addEventListener('change',function(){setTimeout(lab,50)},true);
+lab();
+})();
 </script>
 </body>
 </html>
