@@ -939,6 +939,41 @@ lab();
 </script>
 <script>
 (function(){
+var WLK='bl_wl',BMK='bl_bm';
+function g(k,d){try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
+var qp=new URLSearchParams(location.search).get('list');
+function mine(){var W=g(WLK,'{}'),w=[],s=[];for(var k in W){if(W[k]==1)w.push(k);else if(W[k]==2)s.push(k)}return{w:w,s:s,f:g(BMK,'[]')}}
+var flt=document.getElementById('flt');
+if(flt){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent='📋 分享我的清單';
+ b.onclick=function(){var m=mine();if(!m.w.length&&!m.s.length&&!m.f.length){b.textContent='尚無可分享的清單';setTimeout(function(){b.textContent='📋 分享我的清單'},1800);return}
+  var url=location.origin+location.pathname+'?list='+enc(m);
+  function done(){b.textContent='✓ 連結已複製';setTimeout(function(){b.textContent='📋 分享我的清單'},1800)}
+  if(navigator.share){navigator.share({title:'我的 BL 片單',url:url}).catch(function(){})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){prompt('複製這段連結',url)})}
+  else prompt('複製這段連結',url)};
+ flt.appendChild(b)}
+if(!qp)return;
+var d;try{d=dec(qp)}catch(e){return}
+var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:80;background:#14101f;color:#fff;overflow:auto;padding:16px 16px 40px';
+function nm(k){var a=AI.filter(function(r){return (r[0]||r[1])===k})[0];return a?(a[0]||a[1]):k}
+function sec(t,arr){if(!arr||!arr.length)return;var h=document.createElement('h3');h.textContent=t+'（'+arr.length+'）';h.style.cssText='margin:18px 0 6px';ov.appendChild(h);
+ arr.forEach(function(k){var i=document.createElement('button');i.type='button';i.textContent=nm(k);i.style.cssText='display:block;width:100%;text-align:left;padding:11px 12px;margin:0 0 6px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:15px';
+  i.onclick=function(){close();var q=document.getElementById('q');if(q){q.value=nm(k);q.dispatchEvent(new Event('input',{bubbles:true}));window.scrollTo(0,0)}};ov.appendChild(i)})}
+function close(){ov.remove();try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+var h1=document.createElement('h2');h1.textContent='朋友分享的清單';h1.style.margin='24px 0 4px';ov.appendChild(h1);
+var p=document.createElement('p');p.textContent='點作品名稱可直接跳到該片。';p.style.cssText='opacity:.7;margin:0 0 8px;font-size:14px';ov.appendChild(p);
+sec('📌 待看',d.w);sec('✅ 看過',d.s);sec('⭐ 收藏',d.f);
+var row=document.createElement('div');row.style.cssText='display:flex;gap:10px;margin-top:22px';
+function btn(t,fn,pri){var x=document.createElement('button');x.type='button';x.textContent=t;x.style.cssText='flex:1;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.25);font-size:15px;font-weight:700;color:#fff;background:'+(pri?'#7c5cff':'transparent');x.onclick=fn;row.appendChild(x);return x}
+var imp=btn('匯入到我的清單',function(){var W=g(WLK,'{}');(d.w||[]).forEach(function(k){if(!W[k])W[k]=1});(d.s||[]).forEach(function(k){W[k]=2});localStorage.setItem(WLK,JSON.stringify(W));var F=g(BMK,'[]');(d.f||[]).forEach(function(k){if(F.indexOf(k)<0)F.push(k)});localStorage.setItem(BMK,JSON.stringify(F));imp.textContent='✓ 已匯入';setTimeout(function(){location.href=location.pathname},700)},true);
+btn('關閉',close,false);ov.appendChild(row);
+document.body.appendChild(ov);
+})();
+</script>
+<script>
+(function(){
 var LK='bl_lang',lang='zh';
 try{lang=localStorage.getItem(LK)||(/^zh/i.test(navigator.language||'zh')?'zh':'en')}catch(e){}
 var I=null,TM={},loading=false,applied=[],busy=false;
@@ -1027,7 +1062,7 @@ function setLang(l){
  btn.textContent=l==='en'?'繁中':'EN';btn.setAttribute('aria-label',l==='en'?'切換為繁體中文':'Switch to English');
  if(l==='en'){
   if(I){mo.disconnect();applyAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
-  else if(!loading){loading=true;var s=document.createElement('script');s.src='i18n-en.js?v=6';s.onload=function(){I=window.I18N;buildTM();if(lang==='en'){applyAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}};document.head.appendChild(s)}
+  else if(!loading){loading=true;var s=document.createElement('script');s.src='i18n-en.js?v=7';s.onload=function(){I=window.I18N;buildTM();if(lang==='en'){applyAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}};document.head.appendChild(s)}
  }else{mo.disconnect();revert();if(origTitle)document.title=origTitle}
 }
 var origTitle=document.title;
