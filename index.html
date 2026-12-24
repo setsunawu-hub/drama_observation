@@ -371,7 +371,7 @@ new MutationObserver(ins).observe(content,{childList:true});ins();
 tabs.addEventListener('click',function(ev){var bt=ev.target.closest?ev.target.closest('.chip'):null;if(!bt)return;var i=[].indexOf.call(tabs.children,bt),k;try{k=CATS[i][0]}catch(e){return}var go=function(){if(k==='all'){window.scrollTo(0,0);return}var el=document.getElementById('sec_'+k);if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-8;window.scrollTo(0,Math.max(0,y))};setTimeout(go,60);setTimeout(go,350)},true);
 })();
 (function(){
-var NK=["說好只是一場綁架","離婚冷靜期：被Alpha保鏢標記","愛在第一個謊言","NO WAY OUT","體面失守","誘失憶宿敵臣服於我","七日赴死","和死對頭同居後，我淪陷了：巔峰對決","侵蝕","系統覆寫：冰與節奏的方程式"];
+var NK=["皮囊之下的惡魔","說好只是一場綁架","離婚冷靜期：被Alpha保鏢標記","愛在第一個謊言","NO WAY OUT","體面失守","誘失憶宿敵臣服於我","七日赴死","和死對頭同居後，我淪陷了：巔峰對決","侵蝕"];
 var content=document.getElementById('content');
 function ins(){
 if(document.getElementById('sec_new'))return;var m=document.getElementById('sec_ai');if(!m)return;
@@ -411,6 +411,7 @@ new MutationObserver(ins).observe(content,{childList:true});
 (function(){if(!AIST.some(function(x){return x.id==="ai_lafl";}))AIST.push({id:"ai_lafl",t:"愛在第一個謊言",e:"Love At First Lie",k:"Love At First Lie",imgs:["img/a945f6eb8520.webp","img/8b935a3197bf.webp","img/9f8f4487bca4.webp","img/f8c196b7cd8d.webp","img/8e8faff14be9.webp"],car:true,wall:[0]})})();
 (function(){if(AI.some(function(a){return a[0]==="This is Supposed to be a Kidnapping!";}))return;var b=AI.findIndex(function(a){return a[1]==="不再是唯一";});var r=["This is Supposed to be a Kidnapping!","說好只是一場綁架","Anamana／YouTube","Leopold × Jessie","30 集；已完結；Anamana 出品，官方在 Anamana App 與 YouTube 釋出正片與片段；標籤：主僕；Reddit 觀眾稱讚輕鬆喜劇調性、CP 化學反應與畫質。","","王室小王子 Leopold 厭倦了被安排好的每一天，與他的護衛 Jessie 聯手演了一齣「綁架」，想借此換來自由。兩人一路從王室的牢籠逃到美國南加州，在汽車旅館與公路上的相處中，護衛與王子的界線越來越模糊。Jessie 為錢而來，卻漸漸放不下王子，而外界的搜索與調查也一步步逼近。",""];if(b<0)AI.push(r);else AI.splice(b,0,r)})();
 (function(){if(!AIST.some(function(x){return x.id==="ai_kidnap";}))AIST.push({id:"ai_kidnap",t:"說好只是一場綁架",e:"This is Supposed to be a Kidnapping!",k:"Supposed to be a Kidnapping",imgs:["img/4a4bbf13accc.webp","img/9cd4da1f9c77.webp","img/52f799a60dac.webp","img/014f67f1301d.webp"],car:true,wall:[0]})})();
+(function(){if(AI.some(function(a){return a[0]==="The Demon Under My Skin";}))return;AI.unshift(["The Demon Under My Skin", "皮囊之下的惡魔", "nushort", "Zero × Vael", "31 集；已完結；Zero 與 Ignis 為同一人；標籤：奇幻、驅魔、惡魔；尺度：小法。", "", "零是協會最出色的驅魔人，冷靜寡言，卻從未向神宣誓信仰，還常常做怪夢，夢裡像是別人的記憶。一次活捉惡魔的任務中，高階惡魔維爾盯上了他，此後一再現身引誘他墮落。為了追查地下集市裡的地獄封印容器，零只能找維爾幫忙，兩人定下了一場交易。", ""]);if(!AIST.some(function(x){return x.id==="ai_demonskin";}))AIST.push({"id": "ai_demonskin", "t": "皮囊之下的惡魔", "e": "The Demon Under My Skin", "k": "皮囊之下的惡魔", "imgs": ["img/fb054a98f369.webp", "img/a35474527cbd.webp", "img/78889903d1a7.webp", "img/1e2f4ecb4451.webp", "img/3ed16a428157.webp"], "car": true, "wall": [0]})})();
 AIST.forEach(x=>x.img=x.imgs[0]);
 
 const KOR=a=>a[1]!=='頂峰之吻'&&a[1]!=='1832：被賣給我的初戀'&&(/YouTube|Novela|Cliff|Melo/i.test(a[2]||'')||/韓國製作/.test(a[4]||''));
@@ -1062,7 +1063,7 @@ function setLang(l){
  btn.textContent=l==='en'?'繁中':'EN';btn.setAttribute('aria-label',l==='en'?'切換為繁體中文':'Switch to English');
  if(l==='en'){
   if(I){mo.disconnect();applyAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
-  else if(!loading){loading=true;var s=document.createElement('script');s.src='i18n-en.js?v=8';s.onload=function(){I=window.I18N;buildTM();if(lang==='en'){applyAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}};document.head.appendChild(s)}
+  else if(!loading){loading=true;var s=document.createElement('script');s.src='i18n-en.js?v=10';s.onload=function(){I=window.I18N;buildTM();if(lang==='en'){applyAll();mo.observe(document.body,{childList:true,subtree:true,characterData:true})}};document.head.appendChild(s)}
  }else{mo.disconnect();revert();if(origTitle)document.title=origTitle}
 }
 var origTitle=document.title;
