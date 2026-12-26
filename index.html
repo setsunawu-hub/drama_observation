@@ -603,9 +603,11 @@ document.addEventListener('scroll',function(e){var t=e.target;if(!t||!t.classLis
 function carInit(){document.querySelectorAll('.car').forEach(c=>{if(c._i)return;c._i=1;const _l=()=>{c.querySelectorAll('img[data-s]').forEach(i=>{i.src=i.dataset.s;i.removeAttribute('data-s')})};['pointerdown','touchstart','mouseenter','focusin'].forEach(ev=>c.addEventListener(ev,_l,{once:true,passive:true}));c.querySelector('.tr').addEventListener('scroll',_l,{once:true,passive:true});const t=c.querySelector('.tr'),n=c.querySelector('.cn'),k=t.children.length;const idx=()=>Math.round(t.scrollLeft/t.clientWidth);t.addEventListener('scroll',()=>{n.textContent=(idx()+1)+'/'+k});setInterval(()=>{if(!document.body.contains(c)||c.matches(':hover'))return;t.scrollTo({left:((idx()+1)%k)*t.clientWidth,behavior:'smooth'})},3500)})}
 function goTo(id){q.value='';cat='all';[...tabs.children].forEach((x,i)=>x.classList.toggle('on',i===0));render();
  const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2200)}}
+var CEXTRA={"The Demon Under My Skin":"零 Zero Ignis 維爾 Vael"},_CT=null;
+function charTxt(x){if(!Array.isArray(x))return '';try{if(!_CT){_CT={};var ws=[];(typeof CHARS!=='undefined'?CHARS:[]).forEach(function(c){var t=[c.c,c.r].concat((c.models||[]).map(function(m){return m.name})).join(' ');ws.push([String(c.w||'').toLowerCase(),t])});AI.forEach(function(a){var ks=[a[0],a[1]].filter(Boolean).map(function(v){return String(v).toLowerCase()}),out=[];ws.forEach(function(p){if(ks.some(function(k){return p[0].indexOf(k)>=0}))out.push(p[1])});if(CEXTRA[a[0]])out.push(CEXTRA[a[0]]);_CT[a[0]||a[1]]=out.join(' ')})}return _CT[x[0]||x[1]]||''}catch(e){return ''}}
 function render(){
  const k=q.value.trim().toLowerCase();
- const nz=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,''),kt=k.split(/\s+/).map(nz).filter(Boolean);const m=x=>{if(!kt.length)return true;const h=nz(JSON.stringify(x));return kt.every(t=>h.includes(t))};
+ const nz=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,''),kt=k.split(/\s+/).map(nz).filter(Boolean);const m=x=>{if(!kt.length)return true;const h=nz(JSON.stringify(x)+' '+charTxt(x));return kt.every(t=>h.includes(t))};
  let h='';
  h+='<div id="sec_ai"></div>';{
   const main=AI.filter(a=>a[7]!=='rec'&&!KOR(a)&&m(a)),oth=AI.filter(a=>a[7]==='rec'&&!KOR(a)&&m(a)),kor=AI.filter(a=>KOR(a)&&m(a));
@@ -648,7 +650,7 @@ function aiOk(a){var n=a[4]||'',z=a[1]||'';
  if(F.fin||F.ong){if(!((F.fin&&/已完結/.test(n))||(F.ong&&/連載中|停更/.test(n))))return false}
  if(F.kr&&!/韓國製作/.test(n))return false;
  if(F.pl&&toks(a[2]).map(pk).indexOf(F.pl)<0)return false;
- if(F.nm&&String(a[3]||'').toLowerCase().indexOf(F.nm)<0)return false;
+ if(F.nm&&(String(a[3]||'')+' '+charTxt(a)).toLowerCase().indexOf(F.nm)<0)return false;
  return true}
 function realOk(r){if(F.qs||F.wf||F.d2||F.d3||F.ep||F.fin||F.ong||F.kr||F.pl)return false;return !F.nm||String(r.cast||'').toLowerCase().indexOf(F.nm)>=0}
 var P={};AI.forEach(function(a){var seen={};toks(a[2]).forEach(function(t){var k=pk(t);if(seen[k])return;seen[k]=1;(P[k]=P[k]||{n:t,c:0}).c++})});
